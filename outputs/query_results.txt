@@ -1,0 +1,193 @@
+Q01 | Overall business snapshot: how big is the business and how profitable?
+total_sales | total_profit | profit_margin | orders | customers | avg_discount
+------------+--------------+---------------+--------+-----------+-------------
+2297200.86 | 286397.02 | 0.1247 | 5009 | 793 | 0.1562
+rows returned: 1
+
+Q02 | Monthly sales trend with a 3-month moving average (window function)
+order_month | sales | profit | sales_ma3
+------------+-------+--------+----------
+2015-01 | 14236.9 | 2450.19 | 14236.9
+2015-02 | 4519.89 | 862.31 | 9378.39
+2015-03 | 55691.01 | 498.73 | 24815.93
+2015-04 | 28295.35 | 3488.84 | 29502.08
+2015-05 | 23648.29 | 2738.71 | 35878.21
+2015-06 | 34595.13 | 4976.52 | 28846.25
+2015-07 | 33946.39 | -841.48 | 30729.94
+2015-08 | 27909.47 | 5318.1 | 32150.33
+2015-09 | 81777.35 | 8328.1 | 47877.74
+2015-10 | 31453.39 | 3448.26 | 47046.74
+2015-11 | 78628.72 | 9292.13 | 63953.15
+2015-12 | 69545.62 | 8983.57 | 59875.91
+2016-01 | 18174.08 | -3281.01 | 55449.47
+2016-02 | 11951.41 | 2813.85 | 33223.7
+2016-03 | 38726.25 | 9732.1 | 22950.58
+2016-04 | 34195.21 | 4187.5 | 28290.96
+2016-05 | 30131.69 | 4667.87 | 34351.05
+2016-06 | 24797.29 | 3335.56 | 29708.06
+2016-07 | 28765.33 | 3288.65 | 27898.1
+2016-08 | 36898.33 | 5355.81 | 30153.65
+2016-09 | 64595.92 | 8209.16 | 43419.86
+2016-10 | 31404.92 | 2817.37 | 44299.72
+2016-11 | 75972.56 | 12474.79 | 57324.47
+2016-12 | 74919.52 | 8016.97 | 60765.67
+2017-01 | 18542.49 | 2824.82 | 56478.19
+2017-02 | 22978.82 | 5004.58 | 38813.61
+2017-03 | 51715.88 | 3611.97 | 31079.06
+2017-04 | 38750.04 | 2977.81 | 37814.91
+2017-05 | 56987.73 | 8662.15 | 49151.21
+2017-06 | 40344.53 | 4750.38 | 45360.77
+2017-07 | 39261.96 | 4432.88 | 45531.41
+2017-08 | 31115.37 | 2062.07 | 36907.29
+2017-09 | 73410.02 | 9328.66 | 47929.12
+2017-10 | 59687.75 | 16243.14 | 54737.71
+2017-11 | 79411.97 | 4011.41 | 70836.58
+2017-12 | 96999.04 | 17885.31 | 78699.58
+2018-01 | 43971.37 | 7140.44 | 73460.79
+2018-02 | 20301.13 | 1613.87 | 53757.18
+2018-03 | 58872.35 | 14751.89 | 41048.29
+2018-04 | 36521.54 | 933.29 | 38565.01
+2018-05 | 44261.11 | 6342.58 | 46551.67
+2018-06 | 52981.73 | 8223.34 | 44588.12
+2018-07 | 45264.42 | 6952.62 | 47502.42
+2018-08 | 63120.89 | 9040.96 | 53789.01
+2018-09 | 87866.65 | 10991.56 | 65417.32
+2018-10 | 77776.92 | 9275.28 | 76254.82
+2018-11 | 118447.82 | 9690.1 | 94697.13
+2018-12 | 83829.32 | 8483.35 | 93351.36
+rows returned: 48
+
+Q03 | Year on year sales and profit growth (LAG)
+order_year | sales | profit | sales_growth_pct | profit_growth_pct
+-----------+-------+--------+------------------+------------------
+2015 | 484247.5 | 49543.97 | NULL | NULL
+2016 | 470532.51 | 61618.6 | -2.83 | 24.37
+2017 | 609205.6 | 81795.17 | 29.47 | 32.74
+2018 | 733215.26 | 93439.27 | 20.36 | 14.24
+rows returned: 4
+
+Q04 | Which regions drive sales, and how profitable are they?
+region | orders | sales | profit | margin | sales_share_pct
+-------+--------+-------+--------+--------+----------------
+West | 1611 | 725457.82 | 108418.45 | 0.1494 | 31.58
+East | 1401 | 678781.24 | 91522.78 | 0.1348 | 29.55
+Central | 1175 | 501239.89 | 39706.36 | 0.0792 | 21.82
+South | 822 | 391721.91 | 46749.43 | 0.1193 | 17.05
+rows returned: 4
+
+Q05 | Category and sub-category profitability, ranked
+category | sub_category | sales | profit | profit_rank
+---------+--------------+-------+--------+------------
+Technology | Copiers | 149528.03 | 55617.82 | 1
+Technology | Phones | 330007.05 | 44515.73 | 2
+Technology | Accessories | 167380.32 | 41936.64 | 3
+Office Supplies | Paper | 78479.21 | 34053.57 | 4
+Office Supplies | Binders | 203412.73 | 30221.76 | 5
+Furniture | Chairs | 328449.1 | 26590.17 | 6
+Office Supplies | Storage | 223843.61 | 21278.83 | 7
+Office Supplies | Appliances | 107532.16 | 18138.01 | 8
+Furniture | Furnishings | 91705.16 | 13059.14 | 9
+Office Supplies | Envelopes | 16476.4 | 6964.18 | 10
+Office Supplies | Art | 27118.79 | 6527.79 | 11
+Office Supplies | Labels | 12486.31 | 5546.25 | 12
+Technology | Machines | 189238.63 | 3384.76 | 13
+Office Supplies | Fasteners | 3024.28 | 949.52 | 14
+Office Supplies | Supplies | 46673.54 | -1189.1 | 15
+Furniture | Bookcases | 114880.0 | -3472.56 | 16
+Furniture | Tables | 206965.53 | -17725.48 | 17
+rows returned: 17
+
+Q06 | Top 10 products by sales, with cumulative share of total
+product_name | sales | pct_of_total | cumulative_pct
+-------------+-------+--------------+---------------
+Canon imageCLASS 2200 Advanced Copier | 61599.82 | 2.68 | 2.68
+Fellowes PB500 Electric Punch Plastic Comb Binding Machine with Manual Bind | 27453.38 | 1.2 | 3.88
+Cisco TelePresence System EX90 Videoconferencing Unit | 22638.48 | 0.99 | 4.86
+HON 5400 Series Task Chairs for Big and Tall | 21870.58 | 0.95 | 5.81
+GBC DocuBind TL300 Electric Binding System | 19823.48 | 0.86 | 6.68
+GBC Ibimaster 500 Manual ProClick Binding System | 19024.5 | 0.83 | 7.51
+Hewlett Packard LaserJet 3310 Copier | 18839.69 | 0.82 | 8.33
+HP Designjet T520 Inkjet Large Format Printer - 24" Color | 18374.9 | 0.8 | 9.13
+GBC DocuBind P400 Electric Binding System | 17965.07 | 0.78 | 9.91
+High Speed Automatic Electric Letter Opener | 17030.31 | 0.74 | 10.65
+rows returned: 10
+
+Q07 | Which sub-categories lose money overall, and how often?
+sub_category | sales | profit | avg_discount | loss_lines
+-------------+-------+--------+--------------+-----------
+Tables | 206965.53 | -17725.48 | 0.2613 | 203
+Bookcases | 114880.0 | -3472.56 | 0.2111 | 109
+Supplies | 46673.54 | -1189.1 | 0.0768 | 33
+rows returned: 3
+
+Q08 | Does discounting hurt margin? Compare profit by discount band
+discount_band | lines | avg_discount | sales | profit | margin
+--------------+-------+--------------+-------+--------+-------
+0% | 4798 | 0.0 | 1087908.47 | 320987.6 | 0.2951
+1-10% | 94 | 0.1 | 54369.35 | 9029.18 | 0.1661
+11-20% | 3709 | 0.199 | 792152.89 | 91756.3 | 0.1158
+21-30% | 227 | 0.3 | 103226.65 | -10369.28 | -0.1005
+31%+ | 1166 | 0.638 | 259543.49 | -125006.78 | -0.4816
+rows returned: 5
+
+Q09 | Top 10 customers by profit, with order count and average order value
+customer_name | segment | orders | sales | profit | aov
+--------------+---------+--------+-------+--------+----
+Tamara Chand | Corporate | 5 | 19052.22 | 8981.32 | 3810.44
+Raymond Buch | Consumer | 6 | 15117.34 | 6976.1 | 2519.56
+Sanjit Chand | Consumer | 9 | 14142.33 | 5757.41 | 1571.37
+Hunter Lopez | Consumer | 6 | 12873.3 | 5622.43 | 2145.55
+Adrian Barton | Consumer | 10 | 14473.57 | 5444.81 | 1447.36
+Tom Ashbrook | Home Office | 4 | 14595.62 | 4703.79 | 3648.91
+Christopher Martinez | Consumer | 4 | 8954.02 | 3899.89 | 2238.51
+Keith Dawkins | Corporate | 12 | 8181.26 | 3038.63 | 681.77
+Andy Reiter | Consumer | 6 | 6608.45 | 2884.62 | 1101.41
+Daniel Raglin | Home Office | 8 | 8350.87 | 2869.08 | 1043.86
+rows returned: 10
+
+Q10 | Top 10 states by sales and their margin
+state | sales | profit | margin
+------+-------+--------+-------
+California | 457687.63 | 76381.39 | 0.1669
+New York | 310876.27 | 74038.55 | 0.2382
+Texas | 170188.05 | -25729.36 | -0.1512
+Washington | 138641.27 | 33402.65 | 0.2409
+Pennsylvania | 116511.91 | -15559.96 | -0.1335
+Florida | 89473.71 | -3399.3 | -0.038
+Illinois | 80166.1 | -12607.89 | -0.1573
+Ohio | 78258.14 | -16971.38 | -0.2169
+Michigan | 76269.61 | 24463.19 | 0.3207
+Virginia | 70636.72 | 18597.95 | 0.2633
+rows returned: 10
+
+Q11 | Does ship mode affect delivery time or profitability?
+ship_mode | lines | avg_ship_days | sales | profit
+----------+-------+---------------+-------+-------
+Same Day | 543 | 0.04 | 128363.13 | 15891.76
+First Class | 1538 | 2.18 | 351428.42 | 48969.84
+Second Class | 1945 | 3.24 | 459193.57 | 57446.64
+Standard Class | 5968 | 5.01 | 1358215.74 | 164088.79
+rows returned: 4
+
+Q12 | Customer retention: how many customers ordered more than once?
+customers | repeat_customers | repeat_rate_pct | avg_orders_per_customer
+----------+------------------+-----------------+------------------------
+793 | 781 | 98.49 | 6.32
+rows returned: 1
+
+Q13 | Average order value by customer segment
+segment | orders | aov | smallest_order | largest_order
+--------+--------+-----+----------------+--------------
+Home Office | 909 | 472.67 | 1.81 | 23661.23
+Corporate | 1514 | 466.41 | 0.56 | 18336.74
+Consumer | 2586 | 449.11 | 0.85 | 14052.48
+rows returned: 3
+
+Q14 | Best performing sub-category inside each region (ROW_NUMBER)
+region | sub_category | profit
+-------+--------------+-------
+Central | Copiers | 15608.84
+East | Copiers | 17022.84
+South | Phones | 10767.28
+West | Copiers | 19327.24
+rows returned: 4
