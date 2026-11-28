@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Superstore sales dashboard | Manideep Daram</title>
+  <meta name="description" content="An interactive, filterable dashboard built from a cleaned public Sample Superstore dataset using HTML, CSS and JavaScript. SQL and Python analysis in the linked repository.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <p class="eyebrow">Data analyst practice project</p>
+        <h1>Superstore sales performance</h1>
+        <p class="subtitle">Filter the 2015–2018 sample data by region, discount band, year and sub-category. All figures are calculated from the row-level data in this repository.</p>
+      </div>
+      <a class="repo-link" href="https://github.com/0535MANIDEEP/data-analyst-fresher-project" target="_blank" rel="noopener">View SQL &amp; Python <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="filters" aria-label="Dashboard filters">
+      <div class="filter-head">
+        <h2>Filters</h2>
+        <button type="button" id="reset" class="reset">Reset all</button>
+      </div>
+      <div class="filter-grid">
+        <label>Region
+          <select id="region"><option value="all">All regions</option></select>
+        </label>
+        <label>Discount band
+          <select id="band"><option value="all">All discount bands</option></select>
+        </label>
+        <label>Year
+          <select id="year"><option value="all">All years</option></select>
+        </label>
+        <label>Sub-category
+          <select id="subcat"><option value="all">All sub-categories</option></select>
+        </label>
+      </div>
+      <p class="row-count" id="rowCount" aria-live="polite"></p>
+    </section>
+
+    <section class="kpis" id="kpis" aria-label="Headline metrics"></section>
+
+    <section class="charts" aria-label="Charts">
+      <article class="card wide">
+        <h2>Monthly sales</h2>
+        <p class="card-note">Total sales by order month, after filters.</p>
+        <div id="chartMonthly" class="chart"></div>
+      </article>
+      <article class="card">
+        <h2>Sales by region</h2>
+        <p class="card-note">Bar length is sales; profit is shown at the end of each bar.</p>
+        <div id="chartRegion" class="chart"></div>
+      </article>
+      <article class="card">
+        <h2>Margin by discount band</h2>
+        <p class="card-note">Profit ÷ sales. Negative margin means a loss.</p>
+        <div id="chartBand" class="chart"></div>
+      </article>
+      <article class="card wide">
+        <h2>Profit by sub-category</h2>
+        <p class="card-note">Sorted from most profitable to most loss-making.</p>
+        <div id="chartSubcat" class="chart"></div>
+      </article>
+    </section>
+
+    <section class="card table-card">
+      <h2>Top 10 states by sales</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">State</th><th scope="col" class="num">Sales</th><th scope="col" class="num">Profit</th><th scope="col" class="num">Margin</th><th scope="col" class="num">Orders</th></tr>
+          </thead>
+          <tbody id="stateRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="notes">
+      <h2>How this was built</h2>
+      <ul>
+        <li>Source: public <em>Sample - Superstore</em> data (9,994 order lines). Cleaned with <code>python/prepare.py</code>; every chart and KPI above is computed in the browser from <code>dashboard/data.js</code>.</li>
+        <li>Order counts are distinct order IDs; customer counts are distinct customer IDs. Margin is total profit divided by total sales for the current selection.</li>
+        <li>This is public sample data used for practice. It does not represent a real company or business impact. No BI platform licence is used.</li>
+      </ul>
+      <p><a href="https://github.com/0535MANIDEEP/data-analyst-fresher-project" target="_blank" rel="noopener">Source repository and 14 documented SQL queries ↗</a></p>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
