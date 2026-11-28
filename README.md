@@ -27,6 +27,7 @@ The file has 9,994 order lines dated 2015-01-03 to 2018-12-30.
 | `python/make_charts.py` | Exports three charts with matplotlib |
 | `outputs/query_results.txt` | Actual results from every query, saved as evidence |
 | `outputs/charts/` | Monthly sales trend, margin by discount band, sales by region |
+| `docs/` | Filterable HTML dashboard, published with GitHub Pages |
 
 ## Run it
 
@@ -34,6 +35,7 @@ The file has 9,994 order lines dated 2015-01-03 to 2018-12-30.
 python python/prepare.py
 python python/run_analysis.py
 python python/make_charts.py
+python python/make_dashboard_data.py
 ```
 
 Open `python/cleaning_and_exploration.ipynb` in Jupyter to see the cleaning decisions step by step. Only `pandas` is required; SQLite ships with Python.
@@ -60,9 +62,12 @@ All numbers below come from `outputs/query_results.txt`, not from memory.
 - 781 of 793 customers ordered more than once (98.49%), averaging 6.32 orders each.
 - 2018 sales were $733,215.26, up 20.36% on 2017. Profit rose 14.24%.
 
+## Dashboard
+
+`docs/index.html` is a filterable dashboard built with plain HTML, CSS and JavaScript — no BI platform licence. Filter by region, discount band, year and sub-category; every KPI and chart recomputes in the browser from the same cleaned rows in `docs/data.js`. It is published at [0535manideep.github.io/data-analyst-fresher-project](https://0535manideep.github.io/data-analyst-fresher-project/).
+
 ## What I would do next
 
-- Build a dashboard where a manager can filter region and discount band without writing SQL.
 - Check whether the loss-making sub-categories are caused by discount policy or by product cost before recommending a price change.
 - Add a small test file that asserts the cleaning rules and the headline totals, so the numbers cannot change silently.
 

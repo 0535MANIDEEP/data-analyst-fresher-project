@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "data" / "superstore_clean.csv"
-TARGET = ROOT / "dashboard" / "data.js"
+TARGET = ROOT / "docs" / "data.js"
 
 COLUMNS = [
     "order_month",
